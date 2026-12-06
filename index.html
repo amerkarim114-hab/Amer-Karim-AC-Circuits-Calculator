@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — AC Circuits and Transformers Calculator</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:116px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.out td:first-child{color:var(--dim);width:42%}
+.err{color:#ff8a8a}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AC Circuits and Transformers Calculator</h1>
+  <p>RMS and peak values, reactance, series RLC impedance and current, resonance, power factor and transformer turns. Built for the Egyptian Thanawiya alternating-current chapter by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. RMS and peak values</h2>
+    <p class="hint">For a sine wave, V<sub>rms</sub> = V<sub>peak</sub> / √2. The mains 220 V is an rms value, so its peak is about 311 V.</p>
+    <div class="row">
+      <label>Peak value<input id="pk" type="number" value="311" step="any"></label>
+      <button id="btnRms">Peak to rms</button>
+      <label>RMS value<input id="rmsv" type="number" value="220" step="any"></label>
+      <button id="btnPeak">RMS to peak</button>
+    </div>
+    <div class="out" id="outRms"></div>
+    <div class="out" id="outPeak"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Reactance and impedance</h2>
+    <p class="hint">X<sub>L</sub> = 2πfL, X<sub>C</sub> = 1 / (2πfC), Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²). Enter C in microfarads.</p>
+    <div class="row">
+      <label>Frequency f (Hz)<input id="f" type="number" value="50" step="any"></label>
+      <label>Inductance L (H)<input id="L" type="number" value="0.1" step="any"></label>
+      <label>Capacitance C (µF)<input id="C" type="number" value="100" step="any"></label>
+      <label>Resistance R (Ω)<input id="R" type="number" value="30" step="any"></label>
+      <label>Supply V<sub>rms</sub> (V)<input id="V" type="number" value="220" step="any"></label>
+      <button id="btnRlc">Series RLC</button>
+    </div>
+    <div class="out" id="outRlc"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Resonance</h2>
+    <p class="hint">At resonance X<sub>L</sub> = X<sub>C</sub>, so Z is just R and the current is largest. f₀ = 1 / (2π√(LC)).</p>
+    <div class="row">
+      <label>Inductance L (H)<input id="rL" type="number" value="0.1" step="any"></label>
+      <label>Capacitance C (µF)<input id="rC" type="number" value="100" step="any"></label>
+      <button id="btnRes">Find resonance</button>
+    </div>
+    <div class="out" id="outRes"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Transformer</h2>
+    <p class="hint">V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub>, and for an ideal transformer V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub>.</p>
+    <div class="row">
+      <label>Primary voltage (V)<input id="tVp" type="number" value="220" step="any"></label>
+      <label>Primary turns<input id="tNp" type="number" value="1100" step="any"></label>
+      <label>Secondary turns<input id="tNs" type="number" value="50" step="any"></label>
+      <label>Primary current (A)<input id="tIp" type="number" value="1" step="any"></label>
+      <button id="btnTrafo">Compute</button>
+    </div>
+    <div class="out" id="outTrafo"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Input power (W)<input id="tPin" type="number" value="500" step="any"></label>
+      <label>Output power (W)<input id="tPout" type="number" value="450" step="any"></label>
+      <button id="btnEff">Efficiency</button>
+    </div>
+    <div class="out" id="outEff"></div>
+  </section>
+</main>
+<footer>Amer Karim · AC and transformer tool · results rounded to 4 decimals.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+function fmt(v, dp){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var d = (dp === undefined) ? 4 : dp;
+  var p = Math.pow(10, d);
+  var r = Math.round(v * p) / p;
+  if (Object.is(r, -0)) r = 0;
+  return String(r);
+}
+function table(el, pairs){
+  var h = '<table>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  el.innerHTML = h + '</table>';
+}
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+
+$('btnRms').onclick = function(){
+  var p = num('pk');
+  if (!isFinite(p)) { fail($('outRms'), 'Enter a peak value.'); return; }
+  table($('outRms'), [
+    ['Peak', fmt(p, 3) + ' V'],
+    ['RMS', fmt(AcLib.rms(p), 3) + ' V'],
+    ['Peak to peak', fmt(2 * p, 3) + ' V']
+  ]);
+};
+
+$('btnPeak').onclick = function(){
+  var r = num('rmsv');
+  if (!isFinite(r)) { fail($('outPeak'), 'Enter an rms value.'); return; }
+  table($('outPeak'), [
+    ['RMS', fmt(r, 3) + ' V'],
+    ['Peak', fmt(AcLib.peak(r), 3) + ' V'],
+    ['Peak to peak', fmt(2 * AcLib.peak(r), 3) + ' V']
+  ]);
+};
+
+$('btnRlc').onclick = function(){
+  var f = num('f'), Lh = num('L'), Cuf = num('C'), R = num('R'), V = num('V');
+  if (!isFinite(f) || !isFinite(Lh) || !isFinite(Cuf) || !isFinite(R) || !isFinite(V)) { fail($('outRlc'), 'Fill every box with a number.'); return; }
+  var r = AcLib.seriesRLC({ f: f, R: R, L: Lh, C: Cuf * 1e-6, Vrms: V });
+  if (!r.ok) { fail($('outRlc'), r.reason); return; }
+  var rows = [
+    ['Inductive reactance X_L', fmt(r.XL) + ' Ω'],
+    ['Capacitive reactance X_C', fmt(r.XC) + ' Ω'],
+    ['Net reactance X_L − X_C', fmt(r.X) + ' Ω'],
+    ['Impedance Z', fmt(r.Z) + ' Ω'],
+    ['Current I', fmt(r.current) + ' A'],
+    ['Phase angle', fmt(r.phaseDeg, 2) + '° (' + (r.phaseDeg > 0 ? 'current lags voltage' : (r.phaseDeg < 0 ? 'current leads voltage' : 'in phase')) + ')'],
+    ['Power factor cos φ', fmt(r.powerFactor)],
+    ['Voltage across R', fmt(r.V_R) + ' V'],
+    ['Voltage across L', fmt(r.V_L) + ' V'],
+    ['Voltage across C', fmt(r.V_C) + ' V'],
+    ['True power', fmt(r.power) + ' W'],
+    ['Apparent power', fmt(r.apparentPower) + ' VA'],
+    ['Reactive power', fmt(r.reactivePower) + ' var']
+  ];
+  if (r.atResonance) rows.push(['Note', 'this frequency is the resonant one']);
+  table($('outRlc'), rows);
+};
+
+$('btnRes').onclick = function(){
+  var Lh = num('rL'), Cuf = num('rC');
+  if (!isFinite(Lh) || !isFinite(Cuf) || Lh <= 0 || Cuf <= 0) { fail($('outRes'), 'Inductance and capacitance must be positive numbers.'); return; }
+  var C = Cuf * 1e-6;
+  var f0 = AcLib.resonanceFrequency(Lh, C);
+  table($('outRes'), [
+    ['Resonant frequency', fmt(f0, 3) + ' Hz'],
+    ['Angular frequency ω₀', fmt(AcLib.resonanceAngular(Lh, C), 3) + ' rad/s'],
+    ['X_L = X_C at resonance', fmt(AcLib.inductiveReactance(Lh, f0)) + ' Ω']
+  ]);
+};
+
+$('btnTrafo').onclick = function(){
+  var Vp = num('tVp'), Np = num('tNp'), Ns = num('tNs'), Ip = num('tIp');
+  if (!isFinite(Vp) || !isFinite(Np) || !isFinite(Ns)) { fail($('outTrafo'), 'Fill in the voltage and both turn counts.'); return; }
+  var r = AcLib.transformer({ Vp: Vp, Np: Np, Ns: Ns, Ip: isFinite(Ip) ? Ip : null });
+  if (!r.ok) { fail($('outTrafo'), r.reason); return; }
+  var rows = [
+    ['Turns ratio N_s / N_p', fmt(r.ratio)],
+    ['Secondary voltage', fmt(r.Vs, 3) + ' V'],
+    ['Type', r.step]
+  ];
+  if (r.Is !== undefined) {
+    rows.push(['Secondary current', fmt(r.Is, 3) + ' A']);
+    rows.push(['Power check', 'V_p I_p = ' + fmt(Vp * Ip, 2) + ' W, V_s I_s = ' + fmt(r.Vs * r.Is, 2) + ' W']);
+  }
+  table($('outTrafo'), rows);
+};
+
+$('btnEff').onclick = function(){
+  var Pin = num('tPin'), Pout = num('tPout');
+  if (!isFinite(Pin) || !isFinite(Pout) || Pin === 0) { fail($('outEff'), 'Enter both powers, with a non-zero input.'); return; }
+  var r = AcLib.transformer({ Vp: 1, Np: 1, Ns: 1, Pin: Pin, Pout: Pout });
+  table($('outEff'), [
+    ['Efficiency', fmt(r.efficiencyPercent, 2) + ' %'],
+    ['Power lost as heat', fmt(r.loss, 2) + ' W']
+  ]);
+};
+</script>
+</body>
+</html>
