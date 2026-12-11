@@ -40,7 +40,10 @@
     if (!xc.ok) return xc;
     var XC = xc.XC;
     var imp = impedance(R, XL, XC);
-    if (imp.Z === 0) return { ok: false, reason: 'impedance is zero: this circuit is not a real series load' };
+    // Z is never exactly zero in floating point at resonance (XL and XC cancel to ~1e-15),
+    // so a strict === 0 test let an R = 0 circuit report a current of 1e16 A. Refuse anything
+    // that is effectively a short instead of printing a meaningless number.
+    if (!isFinite(imp.Z) || imp.Z < 1e-9) return { ok: false, reason: 'impedance is zero: this circuit is not a real series load' };
     var V = o.Vrms;
     var I = V / imp.Z;
     var phi = phaseAngleDeg(R, XL, XC);
