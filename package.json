@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-ac-circuits-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AC circuits and transformers calculator for the Thanawiya alternating-current chapter, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
