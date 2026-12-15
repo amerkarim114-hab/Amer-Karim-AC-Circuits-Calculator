@@ -1,78 +1,56 @@
-# Amer Karim - AC Circuits and Transformers Calculator
+# Amer Karim - AC Circuits and Transformers
 
-The Thanawiya alternating-current chapter as a working page: rms and peak values, inductive and
-capacitive reactance, series RLC impedance, current, phase and power, resonance, and transformer
-turns. Every number on the page comes from `lib.js`, the file the tests run.
+rms and peak values, reactance, impedance, phase angle, resonance, the full series RLC circuit and
+transformers, for the Thanawiya AC unit.
 
 Built by **Amer Karim**.
 
 - Live page: https://amerkarim114-hab.github.io/Amer-Karim-AC-Circuits-Calculator/
 - Source: https://github.com/amerkarim114-hab/Amer-Karim-AC-Circuits-Calculator
 
-## The maths it uses
+## The files
+
+| File | What it does |
+| --- | --- |
+| `index.html`, `style.css` | the page: the same panels, the same words, the same ids |
+| `lib.js` | the rules in JavaScript; the page and the tests both use this file |
+| `app.mjs` | reads the fields, calls `lib.js`, writes the table |
+| `cli.mjs` | the same rules as a command line, one command per line |
+| `logic.py`, `logic.cpp`, `Logic.java` | the same rules in Python, C++ and Java |
+| `cases.json` | 21 fixtures, each storing the whole expected output line |
+| `verify.py` | runs the fixtures through all four languages and compares the text |
+| `logic.test.mjs`, `test/ac.test.mjs` | the worked examples, asserted with node |
+
+## Running it
 
 ```
-V rms = V peak / √2                  XL = 2πfL
-XC = 1 / (2πfC)                      Z  = √(R² + (XL − XC)²)
-φ  = atan((XL − XC) / R)             f0 = 1 / (2π√(LC))
-P  = I²R,  S = VI,  Q = VI sin φ     Vs / Vp = Ns / Np
+node --test          # the worked examples
+python3 verify.py    # the same fixtures in JavaScript, Python, C++ and Java
+node cli.mjs "rlc 50 30 0.1 100e-6 220"
 ```
 
-## Worked example the tests assert
-
-A series circuit with R = 30 Ω, L = 0.1 H, C = 100 µF on 220 V rms at 50 Hz:
-
-- XL = 2π x 50 x 0.1 = **31.4159 Ω**
-- XC = 1 / (2π x 50 x 100e-6) = **31.8310 Ω**
-- X = XL − XC = −0.4151 Ω, so Z = √(30² + 0.4151²) = **30.0029 Ω**
-- I = 220 / 30.0029 = **7.3326 A**, phase **−0.79°**, power factor **0.9999**
-- P = I²R = **1613 W**, S = VI = **1613 VA**, and the tests check S² = P² + Q²
-
-And the 30-40-50 triangle: R = 30 Ω, XL = 40 Ω gives Z = **50 Ω** with a phase of **53.13°**.
-
-Resonance: L = 0.1 H with C = 100 µF gives f0 = **50.329 Hz**; drive the same circuit at exactly
-its resonant frequency and Z falls to R with a power factor of 1, which the tests assert.
-
-Transformer: 220 V across 100 turns with 50 secondary turns gives **110 V** (step-down) and, for a
-2 A primary current, **4 A** on the secondary. 100 W in with 95 W out is **95 %** efficient with a
-5 W loss.
-
-## A real bug this pass found and fixed
-
-At exact resonance, XL and XC cancel to about 1e-15 rather than to zero in floating point, so the
-old guard `if (imp.Z === 0)` never fired: a circuit with R = 0 reported a current of 6.2e16 A. The
-guard now refuses any impedance below 1e-9 Ω as "not a real series load", and a regression test
-pins both the refusal and the fact that a genuine small resistance (0.01 Ω) still computes.
-
-## Tests
-
-```bash
-npm test          # node --test, 12 groups
-```
-
-Covered: rms/peak round trips, rms of sampled values against A/√2, both reactance formulas, the
-30-40-50 impedance and phase, resonance frequency and angular frequency, the full series RLC block
-(current, each voltage, P, S, Q, power factor consistency), resonance behaviour, refusals (zero
-frequency, zero impedance, zero primary turns), the transformer in all three modes, RC time constant
-and charge.
-
-CI runs `node --check lib.js`, the suite on Node 18, 20 and 22, and checks the page still loads
-`lib.js` and still carries its calculators.
-
-## Layout
+The command line takes one command per line on stdin:
 
 ```
-index.html   the page: five calculators, all maths delegated to lib.js
-lib.js       the library (UMD: browser global AcLib, or require in Node)
-test/        node:test suite against lib.js
+rms peak      mean v1 v2 ...      rmsSamples v1 v2 ...
+xl L f        xc C f              z R XL XC        phase R XL XC
+f0 L C        w0 L C              rlc f R L C Vrms
+transformer Vp Np Ns              rc R C           q C V
 ```
 
-## Limits
+## Two decisions that keep the four languages identical
 
-- Ideal components only: no winding resistance, no core loss, no temperature effects.
-- Capacitance is entered in microfarads on the page.
-- The transformer model assumes an ideal transformer apart from the efficiency you type in.
+- **Impedance is `sqrt(R*R + X*X)`**, not `hypot`, which is allowed to differ in the last digit
+  between libraries, and every language runs the same three operations.
+- **One number writer, `number6`**, prints every value to six decimals, rounding half away from
+  zero, because language formatters disagree on halves and on exponents.
 
-## License
+The series RLC refuses a circuit whose impedance is effectively zero rather than printing a
+meaningless current; that rule lives in all four languages and has its own fixture.
 
-MIT, Copyright (c) 2026 Amer Karim. See [LICENSE](LICENSE).
+## Worked examples the tests assert
+
+- **311 V peak** is **219.910209 V rms**, and **220 V rms** is **311.126984 V peak**.
+- **XL at 50 Hz with 0.1 H** is **31.415927 ohm**; **XC with 100 uF at 50 Hz** is **31.830989 ohm**.
+- **50 Hz, R 30 ohm, L 0.1 H, C 100 uF, 220 V** gives Z **30.002871 ohm**, current **7.332632 A**,
+  phase **-0.792660 degrees**, and it is not resonant. At **50.329212 Hz** it is resonant.
