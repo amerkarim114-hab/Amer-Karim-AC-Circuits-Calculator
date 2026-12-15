@@ -24,9 +24,10 @@
     if (!f) return { ok: false, reason: 'frequency must not be zero' };
     return { ok: true, XC: 1 / (T * f * C) };
   }
+  // sqrt(R*R + X*X) rather than Math.hypot: every language runs the same three operations.
   function impedance(R, XL, XC) {
     var X = XL - XC;
-    return { Z: Math.hypot(R, X), X: X };
+    return { Z: Math.sqrt(R * R + X * X), X: X };
   }
   function phaseAngleDeg(R, XL, XC) { return Math.atan2(XL - XC, R) * 180 / PI; }
   function resonanceFrequency(L, C) { return 1 / (T * Math.sqrt(L * C)); }

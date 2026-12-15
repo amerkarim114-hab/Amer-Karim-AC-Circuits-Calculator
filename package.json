@@ -1,11 +1,12 @@
 {
-  "name": "amer-karim-ac-circuits-calculator",
-  "version": "1.0.0",
+  "name": "amer-karim-ac-circuits",
+  "version": "2.0.0",
   "private": true,
-  "description": "AC circuits and transformers calculator for the Thanawiya alternating-current chapter, by Amer Karim",
+  "description": "AC circuits and transformers: rms and peak, reactance, impedance, resonance and the series RLC circuit, by Amer Karim",
   "type": "commonjs",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "fixtures": "python3 verify.py"
   },
   "license": "MIT",
   "author": "Amer Karim"

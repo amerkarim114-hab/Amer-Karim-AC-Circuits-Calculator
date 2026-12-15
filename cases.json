@@ -1,0 +1,107 @@
+[
+  {
+    "name": "rmsOfPeak",
+    "input": "rms 311",
+    "expected": "OK 219.910209"
+  },
+  {
+    "name": "peakOfRms",
+    "input": "peak 220",
+    "expected": "OK 311.126984"
+  },
+  {
+    "name": "meanOfReadings",
+    "input": "mean 1 2 3 4",
+    "expected": "OK 2.500000"
+  },
+  {
+    "name": "rmsOfSamples",
+    "input": "rmsSamples 3 4",
+    "expected": "OK 3.535534"
+  },
+  {
+    "name": "inductiveReactance",
+    "input": "xl 0.1 50",
+    "expected": "OK 31.415927"
+  },
+  {
+    "name": "capacitiveReactance",
+    "input": "xc 100e-6 50",
+    "expected": "OK 31.830989"
+  },
+  {
+    "name": "impedanceLeading",
+    "input": "z 30 31.41592653589793 31.830988618379067",
+    "expected": "OK 30.002871 -0.415062"
+  },
+  {
+    "name": "phaseAngle",
+    "input": "phase 30 31.41592653589793 31.830988618379067",
+    "expected": "OK -0.792660"
+  },
+  {
+    "name": "resonanceFrequency",
+    "input": "f0 0.1 100e-6",
+    "expected": "OK 50.329212"
+  },
+  {
+    "name": "resonanceAngular",
+    "input": "w0 0.1 100e-6",
+    "expected": "OK 316.227766"
+  },
+  {
+    "name": "seriesRlc",
+    "input": "rlc 50 30 0.1 100e-6 220",
+    "expected": "OK 31.415927 31.830989 -0.415062 30.002871 7.332632 -0.792660 0.999904 219.978947 230.361415 233.404912 1613.024571 1613.178945 -22.316845 not-resonant"
+  },
+  {
+    "name": "seriesRlcResonant",
+    "input": "rlc 50.329212 30 0.1 100e-6 220",
+    "expected": "OK 31.622777 31.622777 0.000000 30.000000 7.333333 0.000000 1.000000 220.000000 231.900361 231.900362 1613.333333 1613.333333 -0.000007 not-resonant"
+  },
+  {
+    "name": "transformerStepDown",
+    "input": "transformer 220 500 50",
+    "expected": "OK 0.100000 22.000000 step-down"
+  },
+  {
+    "name": "transformerStepUp",
+    "input": "transformer 12 10 100",
+    "expected": "OK 10.000000 120.000000 step-up"
+  },
+  {
+    "name": "rcTimeConstant",
+    "input": "rc 1000 100e-6",
+    "expected": "OK 0.100000"
+  },
+  {
+    "name": "capacitiveCharge",
+    "input": "q 100e-6 220",
+    "expected": "OK 0.022000"
+  },
+  {
+    "name": "errZeroFrequency",
+    "input": "xc 100e-6 0",
+    "expected": "ERROR INVALID_INPUT"
+  },
+  {
+    "name": "errZeroFrequencyRlc",
+    "input": "rlc 0 30 0.1 100e-6 220",
+    "expected": "ERROR INVALID_INPUT"
+  },
+  {
+    "name": "errZeroPrimary",
+    "input": "transformer 220 0 50",
+    "expected": "ERROR INVALID_INPUT"
+  },
+  {
+    "name": "errEmptyMean",
+    "input": "mean",
+    "expected": "ERROR INVALID_INPUT"
+  },
+  {
+    "name": "errNotANumber",
+    "input": "xl abc 50",
+    "expected": "ERROR INVALID_INPUT"
+  }
+]
